@@ -2,7 +2,7 @@
 
     namespace App\Libraries;
 
-    use App\Models\GpsJob\Ticket\TicketModel;
+    use App\Models\Bsa\Pgsql\GpsBsa\TicketModel;
     use App\Models\GpsJob\Ticket\TicketStateModel;
     use Illuminate\Http\Request;
     use Amqp;

@@ -4,7 +4,7 @@
 
 
     use App\Events\TicketStateEvent;
-    use App\Models\GpsJob\Ticket\TicketModel;
+    use App\Models\Bsa\Pgsql\GpsBsa\TicketModel;
     use App\Models\GpsJob\Ticket\TicketMovementModel;
     use App\Models\GpsJob\Ticket\TicketStateModel;
     use App\Models\GpsJob\Vehicle\VehicleModel;
