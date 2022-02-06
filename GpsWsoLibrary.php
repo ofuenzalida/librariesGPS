@@ -83,9 +83,9 @@
                 ]);
 
                 $data = json_decode($response->getBody()
-                                             ->getContents());
+                                             ->getContents(), FALSE, 512, JSON_THROW_ON_ERROR);
 
-                if($response->getStatusCode() == 200)
+                if($response->getStatusCode() === 200)
                 {
                     if(isset($data->DATOS))
                     {

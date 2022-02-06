@@ -5,12 +5,10 @@
 
     use App\Events\TicketStateEvent;
     use App\Models\Bsa\Pgsql\GpsBsa\TicketModel;
-    use App\Models\GpsJob\Ticket\TicketMovementModel;
-    use App\Models\GpsJob\Ticket\TicketStateModel;
-    use App\Models\GpsJob\Vehicle\VehicleModel;
-    use App\Models\Web\DeviceMovementsHistoryModel;
+    use App\Models\Bsa\Pgsql\GpsBsa\TicketsStatusModel;
+    use App\Models\Bsa\Pgsql\GpsBsa\TicketsMovementModel;
+    use App\Models\Bsa\Pgsql\GpsBsa\VehicleModel;
     use App\Models\Web\GeofenceModel;
-    use Illuminate\Http\Request;
     use Amqp;
     use Log;
 
@@ -48,16 +46,16 @@
                 }
 
                 $ticket       = TicketModel::find($ticket_id);
-                $ticket_state = TicketStateModel::firstOrCreate(['tickets_id' => $ticket_id]);
+                $ticket_state = TicketsStatusModel::firstOrCreate(['tickets_id' => $ticket_id]);
 
                 if(!empty($ticket))
                 {
                     ///
                     /// Se busca si este ticket ya envio este estado con anterioridad
                     ///
-                    $search_ticket_movement = TicketMovementModel::where('tickets_id', $ticket_id)
-                                                                 ->where('state', $state)
-                                                                 ->first();
+                    $search_ticket_movement = TicketsMovementModel::where('tickets_id', $ticket_id)
+                                                                  ->where('state', $state)
+                                                                  ->first();
 
                     ///
                     /// Si no encuentra el estadp para el ticket, entonces procede a enviarlo.
