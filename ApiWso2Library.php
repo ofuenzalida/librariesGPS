@@ -23,7 +23,9 @@
 
             try
             {
-                $this->line("Ejecutando: ".$url);
+                echo "Ejecutando: ".$url;
+                Log::info("Ejecutando: ".$url);
+
                 $client   = new \GuzzleHttp\Client();
                 $response = $client->request('GET', $url, [
                     'headers' => [
