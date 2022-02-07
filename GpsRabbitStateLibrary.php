@@ -3,13 +3,13 @@
     namespace App\Libraries;
 
 
+    use Amqp;
     use App\Events\TicketStateEvent;
     use App\Models\Bsa\Pgsql\GpsBsa\TicketModel;
-    use App\Models\Bsa\Pgsql\GpsBsa\TicketsStatusModel;
     use App\Models\Bsa\Pgsql\GpsBsa\TicketsMovementModel;
+    use App\Models\Bsa\Pgsql\GpsBsa\TicketsStatusModel;
     use App\Models\Bsa\Pgsql\GpsBsa\VehicleModel;
     use App\Models\Web\GeofenceModel;
-    use Amqp;
     use Log;
 
     class GpsRabbitStateLibrary

@@ -4,8 +4,6 @@
 
     use App\Models\Bsa\Pgsql\GpsBsa\TicketModel;
     use App\Models\GpsJob\Ticket\TicketStateModel;
-    use Illuminate\Http\Request;
-    use Amqp;
     use Log;
 
     class GpsImportBsaLibrary

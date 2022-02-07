@@ -2,7 +2,6 @@
 
     namespace App\Libraries;
 
-    use Illuminate\Http\Request;
     use Auth;
     use Log;
 

@@ -2,7 +2,6 @@
 
     namespace App\Libraries;
 
-    use Illuminate\Http\Request;
     use Auth;
     use Log;
 
@@ -19,7 +18,7 @@
             {
                 try
                 {
-                    $this->info('INSERT | VEHICLE STATE BI -> '.$vehicle->name.' | POWER -> '.$vehicle->power_gps);
+                    $this->lineLog('INSERT | VEHICLE STATE BI -> '.$vehicle->name.' | POWER -> '.$vehicle->power_gps);
                     $vehicle_state_bi              = new VehiclesStateModel();
                     $vehicle_state_bi->plant_code  = (isset($vehicle->plant->plant_code) ? trim($vehicle->plant->plant_code) : NULL);
                     $vehicle_state_bi->plant_name  = $vehicle->plant->name;
@@ -38,16 +37,16 @@
 
                     if($vehicle_state_bi->save())
                     {
-                        $this->info('REGISTRO EXITOSO-.... ');
+                        $this->lineLog('REGISTRO EXITOSO-.... ');
                     }
                     else
                     {
-                        $this->error('REGISTRO NO EXITOSO-.... ');
+                        $this->lineLog('REGISTRO NO EXITOSO-.... ');
                     }
                 }
                 catch(\Exception $ex)
                 {
-                    $this->info('ERROR -> '.$ex->getMessage());
+                    $this->lineLog('ERROR -> '.$ex->getMessage());
                 }
             }
 
