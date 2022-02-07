@@ -45,7 +45,7 @@
             }
             catch(\Exception $ex)
             {
-                $this->lineLog("Error en ejecución ".$this->name." -> create_geofence: ".$ex->getMessage());
+                $this->lineLog("Error en ejecución".$ex->getMessage());
             }
 
             return $data;
