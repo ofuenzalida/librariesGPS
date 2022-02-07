@@ -47,7 +47,7 @@
         {
             if($this->isDebugEcho)
             {
-                parent::line(date('Y-m-d H:i:s').' | '.$this->class.' | '.print_r($msg, TRUE), $verbosity);
+                echo date('Y-m-d H:i:s').' | '.$this->class.' | '.print_r($msg, TRUE)."\n";
             }
             if($this->isDebugInfo)
             {
