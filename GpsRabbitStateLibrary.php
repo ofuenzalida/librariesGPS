@@ -178,7 +178,7 @@
                                     ///
                                     /// Ingresamos nuevo movimiento a la base de dato TICKETS_MOVEMENTS / PGSQL
                                     ///
-                                    $ticket_movement                       = new TicketMovementModel();
+                                    $ticket_movement                       = new TicketsMovementModel();
                                     $ticket_movement->state                = 'TJB';
                                     $ticket_movement->vehicles_id          = $ticket->vehicles_id;
                                     $ticket_movement->plants_id            = $ticket->plants_id;
@@ -244,7 +244,7 @@
                                     ///
                                     /// Ingresamos nuevo movimiento a la base de dato TICKETS_MOVEMENTS / PGSQL
                                     ///
-                                    $ticket_movement                       = new TicketMovementModel();
+                                    $ticket_movement                       = new TicketsMovementModel();
                                     $ticket_movement->state                = 'AJB';
                                     $ticket_movement->vehicles_id          = $ticket->vehicles_id;
                                     $ticket_movement->plants_id            = $ticket->plants_id;
@@ -310,7 +310,7 @@
                                     ///
                                     /// Ingresamos nuevo movimiento a la base de dato TICKETS_MOVEMENTS / PGSQL
                                     ///
-                                    $ticket_movement                       = new TicketMovementModel();
+                                    $ticket_movement                       = new TicketsMovementModel();
                                     $ticket_movement->state                = 'POU';
                                     $ticket_movement->vehicles_id          = $ticket->vehicles_id;
                                     $ticket_movement->plants_id            = $ticket->plants_id;
@@ -376,7 +376,7 @@
                                     ///
                                     /// Ingresamos nuevo movimiento a la base de dato TICKETS_MOVEMENTS / PGSQL
                                     ///
-                                    $ticket_movement                       = new TicketMovementModel();
+                                    $ticket_movement                       = new TicketsMovementModel();
                                     $ticket_movement->state                = 'TPL';
                                     $ticket_movement->vehicles_id          = $ticket->vehicles_id;
                                     $ticket_movement->plants_id            = $ticket->plants_id;
@@ -443,7 +443,7 @@
                                     ///
                                     /// Ingresamos nuevo movimiento a la base de dato TICKETS_MOVEMENTS / PGSQL
                                     ///
-                                    $ticket_movement                       = new TicketMovementModel();
+                                    $ticket_movement                       = new TicketsMovementModel();
                                     $ticket_movement->state                = 'IYD';
                                     $ticket_movement->vehicles_id          = $ticket->vehicles_id;
                                     $ticket_movement->plants_id            = $ticket->plants_id;
