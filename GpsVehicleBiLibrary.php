@@ -5,8 +5,11 @@
     use Auth;
     use Log;
 
-    class GpsVehicleBiLibrary
+    class GpsVehicleBiLibrary extends LibraryController
     {
+        protected $class        = __CLASS__;
+        protected $method       = __METHOD__;
+        protected $function     = __FUNCTION__;
         protected $isDebugInfo  = TRUE;
         protected $isDebugCatch = TRUE;
         protected $isDebugError = TRUE;
@@ -14,6 +17,7 @@
 
         public function registerVehicleBi($vehicle)
         {
+            $this->function = __FUNCTION__;
             if($vehicle->power_gps < env('GPS_BATTERY_MIN') && (isset($vehicle->power_gps)))
             {
                 try

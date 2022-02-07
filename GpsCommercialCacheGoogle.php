@@ -5,8 +5,11 @@
     use App\Models\GpsJob\Cache\CacheGoogleCoordinateModel;
     use Log;
 
-    class GpsCommercialCacheGoogle
+    class GpsCommercialCacheGoogle extends LibraryController
     {
+        protected $class        = __CLASS__;
+        protected $method       = __METHOD__;
+        protected $function     = __FUNCTION__;
         protected $isDebugInfo  = TRUE;
         protected $isDebugCatch = TRUE;
         protected $isDebugError = TRUE;
@@ -19,6 +22,7 @@
          */
         protected function api_lat_lng_to_address($address)
         {
+            $this->function = __FUNCTION__;
             try
             {
                 ///
@@ -31,10 +35,8 @@
                 /// Validamos si esta dirección ya se encuentra en el cache de google
                 /// Para la busqueda se usar hash en md5 que es mas rapido que texto sobre 32 caracteres
                 ///
-                if($this->isDebugInfo)
-                {
-                    Log::info("GpsCommercialCacheGoogle | Buscando en cache si existe la dirección ".$address);
-                }
+                $this->lineLog("GpsCommercialCacheGoogle | Buscando en cache si existe la dirección ".$address);
+
 
                 ///
                 /// Lanzamos consulta a la base de cache,
@@ -51,10 +53,7 @@
                 ///
                 if(is_null($cache_google_coordinates))
                 {
-                    if($this->isDebugInfo)
-                    {
-                        Log::info("GpsCommercialCacheGoogle | GOOGLE API | Ejecutando...");
-                    }
+                    $this->lineLog("GpsCommercialCacheGoogle | GOOGLE API | Ejecutando...");
 
                     ///
                     /// Cargamos conexión a API por GET
@@ -70,14 +69,12 @@
                     /// Obtenemos el resultado de la ejecución
                     ///
                     $data = json_decode($response->getBody()
-                                                 ->getContents());
+                                                 ->getContents(), FALSE, 512, JSON_THROW_ON_ERROR);
 
-                    if($this->isDebugInfo)
-                    {
-                        Log::info("GpsCommercialCacheGoogle | Consulta ejecutada en GOOGLE HTTP CODE : ".$response->getStatusCode());
-                    }
+                    $this->lineLog("GpsCommercialCacheGoogle | Consulta ejecutada en GOOGLE HTTP CODE : ".$response->getStatusCode());
 
-                    if($response->getStatusCode() == 200)
+
+                    if($response->getStatusCode() === 200)
                     {
                         ///
                         /// Si obtuvimos un resultado de la GOOGLE API
@@ -89,10 +86,7 @@
                             ///
                             if(isset($data->results[0]->geometry) && isset($data->results[0]->geometry->location))
                             {
-                                if($this->isDebugInfo)
-                                {
-                                    Log::info("GpsCommercialCacheGoogle | Se encuentran resultados en GOOGLE API MAP");
-                                }
+                                $this->lineLog("GpsCommercialCacheGoogle | Se encuentran resultados en GOOGLE API MAP");
 
                                 ///
                                 /// Obtenemos la Latitud y Longitud de las variables de la API
@@ -101,10 +95,7 @@
                                 $geoposicion->lat  = $data->results[0]->geometry->location->lat ?? NULL;
                                 $geoposicion->lng  = $data->results[0]->geometry->location->lng ?? NULL;
 
-                                if($this->isDebugInfo)
-                                {
-                                    Log::info("GpsCommercialCacheGoogle | GOOGLE API | Latitud: ".$geoposicion->lat." - Longitud: ".$geoposicion->lng);
-                                }
+                                $this->lineLog("GpsCommercialCacheGoogle | GOOGLE API | Latitud: ".$geoposicion->lat." - Longitud: ".$geoposicion->lng);
 
                                 ///
                                 /// Si se logro obtener un resultado satisfactorio desde GOOGLE
@@ -123,17 +114,11 @@
                                     $cgc->count     = 0;
                                     if($cgc->save())
                                     {
-                                        if($this->isDebugInfo)
-                                        {
-                                            Log::info("GpsCommercialCacheGoogle | GOOGLE API | ID _> ".$cgc->id." | Se almacena en cache la dirección");
-                                        }
+                                        $this->lineLog("GpsCommercialCacheGoogle | GOOGLE API | ID _> ".$cgc->id." | Se almacena en cache la dirección");
                                     }
                                     else
                                     {
-                                        if($this->isDebugError)
-                                        {
-                                            Log::error("GpsCommercialCacheGoogle | GOOGLE API | ocurrio un error al almacenar la CACHE | Dirección: ".$address);
-                                        }
+                                        $this->lineLog("GpsCommercialCacheGoogle | GOOGLE API | ocurrio un error al almacenar la CACHE | Dirección: ".$address);
                                     }
 
                                     /*
@@ -152,10 +137,7 @@
                         {
                             if(isset($data->status) && $data->status == 'ZERO_RESULTS')
                             {
-                                if($this->isDebugError)
-                                {
-                                    Log::error("GpsCommercialCacheGoogle | ZERO_RESULTS | No fue posible obtener la dirección");
-                                }
+                                $this->lineLog("GpsCommercialCacheGoogle | ZERO_RESULTS | No fue posible obtener la dirección");
 
                                 ///
                                 /// La dirección no fue encontrada en Google, no existe aun, aunque este bien escrita.
@@ -189,28 +171,18 @@
                             }
                             else
                             {
-                                if($this->isDebugError)
-                                {
-                                    Log::error("GpsCommercialCacheGoogle | ZERO_RESULTS | No fue posible obtener una latitud y longitud para la dirección: ".$address);
-                                }
+                                $this->lineLog("GpsCommercialCacheGoogle | ZERO_RESULTS | No fue posible obtener una latitud y longitud para la dirección: ".$address);
                             }
                         }
                     }
                     else
                     {
-                        if($this->isDebugError)
-                        {
-                            Log::error("GpsCommercialCacheGoogle | Ocurrio un error al recibir el estado 200 de GOOGLE API MAP | CODE: ".$response->getStatusCode());
-                        }
+                        $this->lineLog("GpsCommercialCacheGoogle | Ocurrio un error al recibir el estado 200 de GOOGLE API MAP | CODE: ".$response->getStatusCode());
                     }
                 }
                 else
                 {
-
-                    if($this->isDebugInfo)
-                    {
-                        Log::info("GpsCommercialCacheGoogle | CACHE | Dirección encontrada...");
-                    }
+                    $this->lineLog("GpsCommercialCacheGoogle | CACHE | Dirección encontrada...");
 
                     $geoposicion->type = "cache";
                     $geoposicion->lat  = $cache_google_coordinates->latitude;
@@ -228,10 +200,7 @@
                     $ticket->save();
                     */
 
-                    if($this->isDebugInfo)
-                    {
-                        Log::info("GpsCommercialCacheGoogle | CACHE | Latitud: ".$geoposicion->lat." - Longitud: ".$geoposicion->lng);
-                    }
+                    $this->lineLog("GpsCommercialCacheGoogle | CACHE | Latitud: ".$geoposicion->lat." - Longitud: ".$geoposicion->lng);
 
                     return $geoposicion;
                 }
@@ -245,7 +214,7 @@
                 $gpsMailProcessErrorLibrary = new GpsMailProcessErrorLibrary();
                 $gpsMailProcessErrorLibrary->sendErrorMail("GpsCommercialCacheGoogle", $ex->getMessage());
 
-                Log::error("GpsCommercialCacheGoogle | ERROR | ".$ex->getMessage());
+                $this->lineLog("GpsCommercialCacheGoogle | ERROR | ".$ex->getMessage());
             }
 
             return FALSE;

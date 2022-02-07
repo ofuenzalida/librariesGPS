@@ -6,30 +6,33 @@
     use App\Models\GpsJob\Ticket\TicketStateModel;
     use Log;
 
-    class GpsImportBsaLibrary
+    class GpsImportBsaLibrary extends LibraryController
     {
+        protected $class        = __CLASS__;
+        protected $method       = __METHOD__;
+        protected $function     = __FUNCTION__;
         protected $isDebugInfo  = TRUE;
         protected $isDebugCatch = TRUE;
         protected $isDebugError = TRUE;
 
-
         /**
-         * @param null $_ticket_code
-         * @param null $_cod_obra
-         * @param null $_mixer
-         * @param null $_order_date
+         * @param $_ticket_code
+         * @param $_cod_obra
+         * @param $_mixer
+         * @param $_order_date
+         *
+         * @return void
+         * @throws \GuzzleHttp\Exception\GuzzleException
          */
         public function stateLoadTicket($_ticket_code = NULL, $_cod_obra = NULL, $_mixer = NULL, $_order_date = NULL)
         {
+            $this->function = __FUNCTION__;
 
             try
             {
                 $text = '_ticket_code: '.$_ticket_code.' _cod_obra: '.$_cod_obra.' _mixer: '.$_mixer.' _order_date: '.$_order_date;
 
-                if($this->isDebugInfo)
-                {
-                    Log::info('PARAMETROS _> '.$text.' | Ejecutando: '.__CLASS__.' -> '.__FUNCTION__);
-                }
+                $this->lineLog('PARAMETROS _> '.$text.' | Ejecutando: '.__CLASS__.' -> '.__FUNCTION__);
 
                 // Solicitud de token a traves de consola de comando.
                 // curl -k --location --request POST 'https://190.54.27.46:35221/token?grant_type=client_credentials'
@@ -70,7 +73,7 @@
                 $url2 = env('WSO2_URL_SERVICE_BSA').'/truck/tracking/1.0/'.$_ticket_code.'/'.$_cod_obra.'/'.$_mixer.'/'.$_order_date;
 
 
-                Log::info("Ejecutando: ".$url);
+                $this->lineLog("Ejecutando: ".$url);
 
                 $clientId = 'KBdyAfCux6HwADZii8Qg1fzUR30a';
                 $secret   = 'l6_m_HvQ_jxbxdKd059RDm9IIZoa';
@@ -96,8 +99,8 @@
 
                 // Se obtiene token para autentificar a la API de Bsa
                 $access_token = $data['access_token'];
-                Log::info("TOKEN: ".$access_token);
-                Log::info("Ejecutando: ".$url2);
+                $this->lineLog("TOKEN: ".$access_token);
+                $this->lineLog("Ejecutando: ".$url2);
 
                 $client_2   = new \GuzzleHttp\Client();
                 $response_2 = $client_2->request('GET', $url2, [
@@ -108,10 +111,10 @@
                     'verify'  => FALSE,
                 ]);
 
-                if($response_2->getStatusCode() == 200)
+                if($response_2->getStatusCode() === 200)
                 {
                     $data3 = json_decode($response_2->getBody()
-                                                    ->getContents());
+                                                    ->getContents(), FALSE, 512, JSON_THROW_ON_ERROR);
                     //dd($data3); // si
                     //dd($data3->{'values'}); // Si
                     //dd($data3->{'values'}[0]); // Si
@@ -185,7 +188,7 @@
                                  * En Planta
                                  * */
 
-                                if(($estado == 'Cargando') or ($estado == 'Fin Carga'))
+                                if(($estado == 'Cargando') || ($estado == 'Fin Carga'))
                                 {
                                     $_fecha = str_replace('-', '', $fecha);
 
@@ -224,11 +227,11 @@
                                                 $update_ticket_status->load_start = $hora;
                                                 if($update_ticket_status->save())
                                                 {
-                                                    Log::info("ID TICKET ->> ".$ticket->id." GUIA ->> ".$guia." estado ->> ".$estado.' USUARIO ->> '.$usuario);
+                                                    $this->lineLog("ID TICKET ->> ".$ticket->id." GUIA ->> ".$guia." estado ->> ".$estado.' USUARIO ->> '.$usuario);
                                                 }
                                                 else
                                                 {
-                                                    Log::error("ID TICKET ->> ".$ticket->id." GUIA ->> ".$guia." estado ->> ".$estado.' USUARIO ->> '.$usuario);
+                                                    $this->lineLog("ID TICKET ->> ".$ticket->id." GUIA ->> ".$guia." estado ->> ".$estado.' USUARIO ->> '.$usuario);
                                                 }
                                             }
                                             else
@@ -238,11 +241,11 @@
                                                     $update_ticket_status->load_end = $hora;
                                                     if($update_ticket_status->save())
                                                     {
-                                                        Log::info("ID TICKET ->> ".$ticket->id." GUIA ->> ".$guia." estado ->> ".$estado.' USUARIO ->> '.$usuario);
+                                                        $this->lineLog("ID TICKET ->> ".$ticket->id." GUIA ->> ".$guia." estado ->> ".$estado.' USUARIO ->> '.$usuario);
                                                     }
                                                     else
                                                     {
-                                                        Log::error("ID TICKET ->> ".$ticket->id." GUIA ->> ".$guia." estado ->> ".$estado.' USUARIO ->> '.$usuario);
+                                                        $this->lineLog("ID TICKET ->> ".$ticket->id." GUIA ->> ".$guia." estado ->> ".$estado.' USUARIO ->> '.$usuario);
                                                     }
                                                 }
                                             }
@@ -266,17 +269,17 @@
 
                                             if($new_ticket_status->save())
                                             {
-                                                Log::info("El estado de la guía se creo ->> ".$guia." estado ->> ".$estado);
+                                                $this->lineLog("El estado de la guía se creo ->> ".$guia." estado ->> ".$estado);
                                             }
                                             else
                                             {
-                                                Log::info("El estado de la guía no se creo ->> ".$guia." estado ->> ".$estado);
+                                                $this->lineLog("El estado de la guía no se creo ->> ".$guia." estado ->> ".$estado);
                                             }
                                         }
                                     }
                                     else
                                     {
-                                        Log::error("No se encuentra informacion en los TICKET.");
+                                        $this->lineLog("No se encuentra informacion en los TICKET.");
                                     }
                                 }
                             }
@@ -284,22 +287,18 @@
                     }
                     else
                     {
-                        Log::error("No se encuentra informacion en la API.");
+                        $this->lineLog("No se encuentra informacion en la API.");
                     }
                 }
                 else
                 {
-                    ///Log::line("Error en ejecución, no se pudo acceder a la API.");
-                    Log::alert("Error en ejecución, no se pudo acceder a la API.");
+                    $this->lineLog("Error en ejecución, no se pudo acceder a la API.");
                 }
 
             }
             catch(\Exception $ex)
             {
-                if($this->isDebugCatch)
-                {
-                    Log::error('Ups!!! ocurrio una excepción '.__CLASS__.' -> '.__FUNCTION__.': '.$ex->getMessage());
-                }
+                $this->lineLog('Ups!!! ocurrio una excepción '.__CLASS__.' -> '.__FUNCTION__.': '.$ex->getMessage());
             }
         }
     }

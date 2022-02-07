@@ -12,19 +12,24 @@
     use App\Models\Web\GeofenceModel;
     use Log;
 
-    class GpsRabbitStateLibrary
+    class GpsRabbitStateLibrary extends LibraryController
     {
 
-        protected $cola;
-        protected $cola_bk;
+        protected $class        = __CLASS__;
+        protected $method       = __METHOD__;
+        protected $function     = __FUNCTION__;
         protected $isDebugInfo  = TRUE;
         protected $isDebugCatch = TRUE;
         protected $isDebugError = TRUE;
 
+        protected $cola;
+        protected $cola_bk;
+
         public function __construct()
         {
-            $this->cola    = env('RABBITMQ_QUEUE_TRUCK_STATUS', 'truck_status');
-            $this->cola_bk = env('RABBITMQ_QUEUE_TRUCK_STATUS_BACKUP', 'truck_status_backup');
+            $this->function = __FUNCTION__;
+            $this->cola     = env('RABBITMQ_QUEUE_TRUCK_STATUS', 'truck_status');
+            $this->cola_bk  = env('RABBITMQ_QUEUE_TRUCK_STATUS_BACKUP', 'truck_status_backup');
         }
 
 
@@ -37,13 +42,11 @@
          */
         public function stateTransmit($ticket_id = NULL, $latitude = NULL, $longitude = NULL, $state = NULL, $transmission_automatic = 1)
         {
+            $this->function = __FUNCTION__;
             try
             {
 
-                if($this->isDebugInfo)
-                {
-                    Log::info('TICKET _> '.$ticket_id.' | Ejecutando: '.__CLASS__.' -> '.__FUNCTION__);
-                }
+                $this->lineLog('TICKET _> '.$ticket_id.' | Ejecutando: '.__CLASS__.' -> '.__FUNCTION__);
 
                 $ticket       = TicketModel::find($ticket_id);
                 $ticket_state = TicketsStatusModel::firstOrCreate(['tickets_id' => $ticket_id]);
@@ -192,10 +195,7 @@
                                     }
                                     catch(\Exception $ex)
                                     {
-                                        if($this->isDebugCatch)
-                                        {
-                                            Log::error('Ups!!! ocurrio una excepción '.__CLASS__.' -> '.__FUNCTION__.': '.$ex->getMessage());
-                                        }
+                                        $this->lineLog('Ups!!! ocurrio una excepción '.__CLASS__.' -> '.__FUNCTION__.': '.$ex->getMessage());
                                     }
                                     break;
                                 }
@@ -261,10 +261,7 @@
                                     }
                                     catch(\Exception $ex)
                                     {
-                                        if($this->isDebugCatch)
-                                        {
-                                            Log::error('Ups!!! ocurrio una excepción '.__CLASS__.' -> '.__FUNCTION__.': '.$ex->getMessage());
-                                        }
+                                        $this->lineLog('Ups!!! ocurrio una excepción '.__CLASS__.' -> '.__FUNCTION__.': '.$ex->getMessage());
                                     }
                                     break;
                                 }
@@ -330,10 +327,7 @@
                                     }
                                     catch(\Exception $ex)
                                     {
-                                        if($this->isDebugCatch)
-                                        {
-                                            Log::error('Ups!!! ocurrio una excepción '.__CLASS__.' -> '.__FUNCTION__.': '.$ex->getMessage());
-                                        }
+                                        $this->lineLog('Ups!!! ocurrio una excepción '.__CLASS__.' -> '.__FUNCTION__.': '.$ex->getMessage());
                                     }
                                     break;
                                 }
@@ -399,10 +393,7 @@
                                     }
                                     catch(\Exception $ex)
                                     {
-                                        if($this->isDebugCatch)
-                                        {
-                                            Log::error('Ups!!! ocurrio una excepción '.__CLASS__.' -> '.__FUNCTION__.': '.$ex->getMessage());
-                                        }
+                                        $this->lineLog('Ups!!! ocurrio una excepción '.__CLASS__.' -> '.__FUNCTION__.': '.$ex->getMessage());
                                     }
                                     break;
                                 }
@@ -470,10 +461,7 @@
                                     }
                                     catch(\Exception $ex)
                                     {
-                                        if($this->isDebugCatch)
-                                        {
-                                            Log::error('Ups!!! ocurrio una excepción '.__CLASS__.' -> '.__FUNCTION__.': '.$ex->getMessage());
-                                        }
+                                        $this->lineLog('Ups!!! ocurrio una excepción '.__CLASS__.' -> '.__FUNCTION__.': '.$ex->getMessage());
                                     }
                                     break;
                                 }
@@ -496,16 +484,10 @@
                         }
                         catch(\Exception $ex)
                         {
-                            if($this->isDebugCatch)
-                            {
-                                Log::error('Ups!!! ocurrio una excepción '.__CLASS__.' -> '.__FUNCTION__.': '.$ex->getMessage());
-                            }
+                            $this->lineLog('Ups!!! ocurrio una excepción '.__CLASS__.' -> '.__FUNCTION__.': '.$ex->getMessage());
                         }
 
-                        if($this->isDebugInfo)
-                        {
-                            Log::info('TICKET _> '.$ticket_id.' | SEND RABBIT: '.$this->cola.' | TRUCK CODE :'.$ticket->vehicle->truck_code.' | STATE : '.$state);
-                        }
+                        $this->lineLog('TICKET _> '.$ticket_id.' | SEND RABBIT: '.$this->cola.' | TRUCK CODE :'.$ticket->vehicle->truck_code.' | STATE : '.$state);
 
                         try
                         {
@@ -522,40 +504,24 @@
                         }
                         catch(\Exception $ex)
                         {
-                            if($this->isDebugCatch)
-                            {
-                                Log::error('Ups!!! ocurrio una excepción '.__CLASS__.' -> '.__FUNCTION__.': '.$ex->getMessage());
-                            }
+                            $this->lineLog('Ups!!! ocurrio una excepción '.__CLASS__.' -> '.__FUNCTION__.': '.$ex->getMessage());
                         }
 
-                        if($this->isDebugInfo)
-                        {
-                            Log::info('TICKET _> '.$ticket_id.' | SEND RABBIT: '.$this->cola_bk.' | TRUCK CODE :'.$ticket->vehicle->truck_code.' | STATE : '.$state);
-                        }
+                        $this->lineLog('TICKET _> '.$ticket_id.' | SEND RABBIT: '.$this->cola_bk.' | TRUCK CODE :'.$ticket->vehicle->truck_code.' | STATE : '.$state);
                     }
                     else
                     {
-                        if($this->isDebugInfo)
-                        {
-                            Log::info('TICKET _> '.$ticket_id.' | TRUCK CODE :'.$ticket->vehicle->truck_code.' | STATE: '.$state.' -> ENVIADO ANTERIORMENTE.');
-                        }
+                        $this->lineLog('TICKET _> '.$ticket_id.' | TRUCK CODE :'.$ticket->vehicle->truck_code.' | STATE: '.$state.' -> ENVIADO ANTERIORMENTE.');
                     }
                 }
                 else
                 {
-                    if($this->isDebugError)
-                    {
-                        Log::error('No existe el ticket ID: '.$ticket_id);
-                    }
+                    $this->lineLog('No existe el ticket ID: '.$ticket_id);
                 }
-
             }
             catch(\Exception $ex)
             {
-                if($this->isDebugCatch)
-                {
-                    Log::error('Ups!!! ocurrio una excepción '.__CLASS__.' -> '.__FUNCTION__.': '.$ex->getMessage());
-                }
+                $this->lineLog('Ups!!! ocurrio una excepción '.__CLASS__.' -> '.__FUNCTION__.': '.$ex->getMessage());
             }
         }
 

@@ -2,8 +2,15 @@
 
     namespace App\Libraries;
 
-    class GpsPointLocationLibrary
+    class GpsPointLocationLibrary extends LibraryController
     {
+        protected $class        = __CLASS__;
+        protected $method       = __METHOD__;
+        protected $function     = __FUNCTION__;
+        protected $isDebugInfo  = TRUE;
+        protected $isDebugCatch = TRUE;
+        protected $isDebugError = TRUE;
+
         ///
         /// Checar si el punto se encuentra exactamente en uno de los vértices?
         ///
@@ -12,6 +19,7 @@
 
         function pointInPolygon($point, $polygon, $pointOnVertex = TRUE)
         {
+            $this->function      = __FUNCTION__;
             $this->pointOnVertex = $pointOnVertex;
             ///
             /// Transformar la cadena de coordenadas en matrices con valores "x" e "y"
@@ -78,6 +86,7 @@
 
         function pointOnVertex($point, $vertices)
         {
+            $this->function = __FUNCTION__;
             foreach($vertices as $vertex)
             {
                 if($point == $vertex)
@@ -90,7 +99,8 @@
 
         function pointStringToCoordinates($pointString)
         {
-            $coordinates = explode(" ", $pointString);
+            $this->function = __FUNCTION__;
+            $coordinates    = explode(" ", $pointString);
 
             return [
                 "x" => $coordinates[0],

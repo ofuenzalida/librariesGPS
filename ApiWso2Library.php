@@ -4,9 +4,12 @@
 
     use Log;
 
-    class ApiWso2Library
+    class ApiWso2Library extends LibraryController
     {
-        protected $isDebugInfo  = FALSE;
+        protected $class        = __CLASS__;
+        protected $method       = __METHOD__;
+        protected $function     = __FUNCTION__;
+        protected $isDebugInfo  = TRUE;
         protected $isDebugCatch = TRUE;
         protected $isDebugError = TRUE;
 
@@ -19,12 +22,12 @@
          */
         public function get($url)
         {
-            $data = NULL;
+            $this->function = __FUNCTION__;
+            $data           = NULL;
 
             try
             {
-                echo "Ejecutando: ".$url;
-                Log::info("Ejecutando: ".$url);
+                $this->lineLog("Ejecutando: ".$url);
 
                 $client   = new \GuzzleHttp\Client();
                 $response = $client->request('GET', $url, [
@@ -42,8 +45,7 @@
             }
             catch(\Exception $ex)
             {
-                Log::alert("Error en ejecución ".$this->name." -> create_geofence: ".$ex->getMessage());
-
+                $this->lineLog("Error en ejecución ".$this->name." -> create_geofence: ".$ex->getMessage());
             }
 
             return $data;

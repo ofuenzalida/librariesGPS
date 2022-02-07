@@ -9,8 +9,11 @@
     use DB;
     use Log;
 
-    class GpsTicketBsaLibrary
+    class GpsTicketBsaLibrary extends LibraryController
     {
+        protected $class        = __CLASS__;
+        protected $method       = __METHOD__;
+        protected $function     = __FUNCTION__;
         protected $isDebugInfo  = TRUE;
         protected $isDebugCatch = TRUE;
         protected $isDebugError = TRUE;
@@ -28,12 +31,10 @@
          */
         public function deleteGeofenceDb($ticket, $origen)
         {
+            $this->function = __FUNCTION__;
             try
             {
-                if($this->isDebugInfo)
-                {
-                    Log::info('Geofence ID -> '.$ticket->geofences_id.' IN -> '.$ticket->alert_geofence_id_in.' OUT ->'.$ticket->alert_geofence_id_out.' alert_device_id -> '.$ticket->alert_device_id);
-                }
+                $this->lineLog('Geofence ID -> '.$ticket->geofences_id.' IN -> '.$ticket->alert_geofence_id_in.' OUT ->'.$ticket->alert_geofence_id_out.' alert_device_id -> '.$ticket->alert_device_id);
                 ///
                 /// Buscar relación de BD MariaDB (alert_geofence) y elimina correlacion.
                 ///
@@ -53,10 +54,7 @@
                         DB::connection('web_mysql')
                           ->unprepared("DELETE FROM alert_geofence WHERE alert_id = ".$ticket->alert_geofence_id_in." AND geofence_id = '{$ticket->geofences_id}'");
 
-                        if($this->isDebugInfo)
-                        {
-                            Log::alert('Eliminada ALERT GEOFENCE IN: '.$ticket->alert_geofence_id_in);
-                        }
+                        $this->lineLog('Eliminada ALERT GEOFENCE IN: '.$ticket->alert_geofence_id_in);
                     }
 
                     $delete_alert_geofence_out = AlertGeofenceModel::where('alert_id', $ticket->alert_geofence_id_out)
@@ -68,19 +66,13 @@
                         DB::connection('web_mysql')
                           ->unprepared("DELETE FROM alert_geofence WHERE alert_id = ".$ticket->alert_geofence_id_out." AND geofence_id = '{$ticket->geofences_id}'");
 
-                        if($this->isDebugInfo)
-                        {
-                            Log::alert('Eliminada ALERT GEOFENCE OUT: '.$ticket->alert_geofence_id_out);
-                        }
+                        $this->lineLog('Eliminada ALERT GEOFENCE OUT: '.$ticket->alert_geofence_id_out);
                     }
 
                 }
                 catch(\Exception$ex)
                 {
-                    if($this->isDebugCatch)
-                    {
-                        Log::error("Se produjo un error no controlado en la eliminacion de AlertGeofenceModel | TICKET ID _> ".$ticket->id." | ERROR : ".$ex->getMessage());
-                    }
+                    $this->lineLog("Se produjo un error no controlado en la eliminacion de AlertGeofenceModel | TICKET ID _> ".$ticket->id." | ERROR : ".$ex->getMessage());
                 }
 
                 if(($delete_alert_geofence_in) && ($delete_alert_geofence_out))
@@ -98,43 +90,31 @@
                             {
                                 if($delete_geofence->delete())
                                 {
-                                    if($this->isDebugInfo)
-                                    {
-                                        Log::alert('Eliminada GEOFENCE: '.$ticket->geofences_id);
-                                    }
+                                    $this->lineLog('Eliminada GEOFENCE: '.$ticket->geofences_id);
                                 }
                                 else
                                 {
-                                    if($this->isDebugInfo)
-                                    {
-                                        Log::alert('No pudo ser Eliminada GEOFENCE: '.$ticket->geofences_id);
-                                    }
+                                    $this->lineLog('No pudo ser Eliminada GEOFENCE: '.$ticket->geofences_id);
                                 }
                             }
                             else
                             {
-                                if($this->isDebugInfo)
-                                {
-                                    Log::alert('No existe GEOFENCE: '.$ticket->geofences_id);
-                                }
+                                $this->lineLog('No existe GEOFENCE: '.$ticket->geofences_id);
                             }
                         }
                         catch(\Exception $e)
                         {
                             if($this->isDebugCatch)
                             {
-                                Log::error('Error al buscar GEOCERCA -> '.$ticket->geofences_id);
-                                Log::error('Exception: '.$e->getMessage());
+                                $this->lineLog('Error al buscar GEOCERCA -> '.$ticket->geofences_id);
+                                $this->lineLog('Exception: '.$e->getMessage());
                             }
                         }
                     }
                 }
                 else
                 {
-                    if($this->isDebugInfo)
-                    {
-                        Log::info('No pudo ser eliminada INTEGRIDAD ALERT GEOFENCE.');
-                    }
+                    $this->lineLog('No pudo ser eliminada INTEGRIDAD ALERT GEOFENCE.');
                 }
 
                 try
@@ -164,10 +144,7 @@
                 }
                 catch(\Exception $ex)
                 {
-                    if($this->isDebugCatch)
-                    {
-                        Log::error("Se produjo un error no controlado en la eliminacion de AlertDeviceModel | TICKET ID _> ".$ticket->id);
-                    }
+                    $this->lineLog("Se produjo un error no controlado en la eliminacion de AlertDeviceModel | TICKET ID _> ".$ticket->id);
                 }
 
                 if(($delete_alert_device_in) || ($delete_alert_device_out))
@@ -188,33 +165,24 @@
                             {
                                 if($update_alert_in->delete())
                                 {
-                                    if($this->isDebugInfo)
-                                    {
-                                        Log::alert('Eliminada ALERT DEVICE IN: '.$ticket->alert_geofence_id_in);
-                                    }
+                                    $this->lineLog('Eliminada ALERT DEVICE IN: '.$ticket->alert_geofence_id_in);
                                 }
                                 else
                                 {
-                                    if($this->isDebugInfo)
-                                    {
-                                        Log::alert('No pudo ser Eliminada ALERT DEVICE IN: '.$ticket->alert_geofence_id_in);
-                                    }
+                                    $this->lineLog('No pudo ser Eliminada ALERT DEVICE IN: '.$ticket->alert_geofence_id_in);
                                 }
                             }
                             else
                             {
-                                if($this->isDebugInfo)
-                                {
-                                    Log::alert('No existe ALERT DEVICE IN: '.$ticket->alert_geofence_id_in);
-                                }
+                                $this->lineLog('No existe ALERT DEVICE IN: '.$ticket->alert_geofence_id_in);
                             }
                         }
                         catch(\Exception $e)
                         {
                             if($this->isDebugCatch)
                             {
-                                Log::error('Error al eliminar ALERTA GEOFENCE ID IN -> '.$ticket->alert_geofence_id_in);
-                                Log::error('Exception: '.$e->getMessage());
+                                $this->lineLog('Error al eliminar ALERTA GEOFENCE ID IN -> '.$ticket->alert_geofence_id_in);
+                                $this->lineLog('Exception: '.$e->getMessage());
                             }
                         }
 
@@ -226,51 +194,36 @@
                             {
                                 if($update_alert_out->delete())
                                 {
-                                    if($this->isDebugInfo)
-                                    {
-                                        Log::alert('Eliminada ALERT DEVICE OUT: '.$ticket->alert_geofence_id_out);
-                                    }
+                                    $this->lineLog('Eliminada ALERT DEVICE OUT: '.$ticket->alert_geofence_id_out);
                                 }
                                 else
                                 {
-                                    if($this->isDebugInfo)
-                                    {
-                                        Log::alert('No pudo ser Eliminada ALERT DEVICE OUT: '.$ticket->alert_geofence_id_out);
-                                    }
+                                    $this->lineLog('No pudo ser Eliminada ALERT DEVICE OUT: '.$ticket->alert_geofence_id_out);
                                 }
                             }
                             else
                             {
-                                if($this->isDebugInfo)
-                                {
-                                    Log::alert('No existe ALERT DEVICE OUT: '.$ticket->alert_geofence_id_out);
-                                }
+                                $this->lineLog('No existe ALERT DEVICE OUT: '.$ticket->alert_geofence_id_out);
                             }
                         }
                         catch(\Exception $e)
                         {
                             if($this->isDebugCatch)
                             {
-                                Log::error('Error al eliminar ALERTA GEOFENCE ID OUT -> '.$ticket->alert_geofence_id_out);
-                                Log::error('Exception: '.$e->getMessage());
+                                $this->lineLog('Error al eliminar ALERTA GEOFENCE ID OUT -> '.$ticket->alert_geofence_id_out);
+                                $this->lineLog('Exception: '.$e->getMessage());
                             }
                         }
                     }
                 }
                 else
                 {
-                    if($this->isDebugInfo)
-                    {
-                        Log::error('No pudo ser eliminada INTEGRIDAD ALERT DEVICE.');
-                    }
+                    $this->lineLog('No pudo ser eliminada INTEGRIDAD ALERT DEVICE.');
                 }
             }
             catch(\Exception $ex)
             {
-                if($this->isDebugCatch)
-                {
-                    Log::error("OCURRIO UN ERROR NO CONTROLADO | GpsTicketBsaLibrary: ".$ex->getMessage());
-                }
+                $this->lineLog("OCURRIO UN ERROR NO CONTROLADO | GpsTicketBsaLibrary: ".$ex->getMessage());
             }
         }
     }

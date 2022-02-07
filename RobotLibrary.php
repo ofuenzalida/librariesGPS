@@ -5,16 +5,21 @@
     use Log;
 
 
-    class RobotLibrary
+    class RobotLibrary extends LibraryController
     {
-
-        protected $isDebugEcho  = TRUE;
+        protected $class        = __CLASS__;
+        protected $method       = __METHOD__;
+        protected $function     = __FUNCTION__;
         protected $isDebugInfo  = TRUE;
         protected $isDebugCatch = TRUE;
+        protected $isDebugError = TRUE;
 
         public function sendWhatsappOutPlant($ticket_id)
         {
-            $url = env('API_URL_WHATSAPP').'/send/ticket/'.$ticket_id;
+            $this->function = __FUNCTION__;
+            $url            = env('API_URL_WHATSAPP').'/send/ticket/'.$ticket_id;
+            $this->lineLog("URL: ".$url);
+
             try
             {
                 $client   = new \GuzzleHttp\Client();
@@ -25,29 +30,29 @@
                 ]);
 
                 $data = json_decode($response->getBody()
-                                             ->getContents());
+                                             ->getContents(), FALSE, 512, JSON_THROW_ON_ERROR);
 
-                if($response->getStatusCode() == 200)
+                if($response->getStatusCode() === 200)
                 {
                     if(isset($data->DATOS))
                     {
-                        Log::info("WHATSAPP | Mensaje enviado con exito: ".$ticket_id);
+                        $this->lineLog("WHATSAPP | Mensaje enviado con exito: ".$ticket_id);
                     }
                     else
                     {
-                        Log::error("WHATSAPP | Mensaje no pudo ser enviado con exito: ".$ticket_id);
+                        $this->lineLog("WHATSAPP | Mensaje no pudo ser enviado con exito: ".$ticket_id);
                     }
                 }
                 else
                 {
-                    Log::error("WHATSAPP | Mensaje no pudo ser enviado con exito: ".$ticket_id);
+                    $this->lineLog("WHATSAPP | Mensaje no pudo ser enviado con exito: ".$ticket_id);
                 }
 
                 return FALSE;
             }
             catch(\Exception $ex)
             {
-                Log::error("WHATSAPP | ERROR: ".$ex->getMessage());
+                $this->lineLog("WHATSAPP | ERROR: ".$ex->getMessage());
             }
         }
     }
