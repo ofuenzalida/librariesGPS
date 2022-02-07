@@ -16,7 +16,9 @@
         protected $isDebugError = TRUE;
 
         /**
-         * @param $msg
+         * @param null $msg
+         * @param null $class
+         * @param null $function
          *
          * @return void
          */
@@ -34,6 +36,13 @@
             Log::info('CLASS: '.($class ?? $this->class).' FUNCTION: '.($function ?? $this->function).' MSG: '.($msg ?? 'Sin información'));
         }
 
+        /**
+         * @param $msg
+         * @param $style
+         * @param $verbosity
+         *
+         * @return void
+         */
         public function lineLog($msg, $style = NULL, $verbosity = NULL): void
         {
             if($this->isDebugEcho)
