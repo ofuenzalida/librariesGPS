@@ -10,6 +10,7 @@
         protected $class        = __CLASS__;
         protected $method       = __METHOD__;
         protected $function     = __FUNCTION__;
+        protected $isDebugEcho  = TRUE;
         protected $isDebugInfo  = TRUE;
         protected $isDebugCatch = TRUE;
         protected $isDebugError = TRUE;
@@ -44,5 +45,5 @@
                 $this->logInfo(print_r($msg, TRUE), $this->class);
             }
         }
-        
+
     }
