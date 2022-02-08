@@ -35,8 +35,8 @@
                 'azuriantrack@azurian.com'       => 'Azurian Track',
             ];
 
-            $content = " BSA | Se ha producido un error en el proceso: ".$process;
-            $title   = "Alerta proceso ".$process."\n\n".$error;
+            $title   = "BSA | Alerta proceso ".$process;
+            $content = "BSA | Se ha producido un error en el proceso: ".$process."\n\n ERROR: ".$error;
 
             try
             {
