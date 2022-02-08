@@ -27,12 +27,12 @@
         {
             $this->function = __FUNCTION__;
             $to             = [
-                'ofuenzalida@azurian.com'        => 'Octavio Fuenzalida',
-                'vramirez@azurian.com'           => 'Victor Ramirez',
-                'gestiondeflota.bsa@azurian.com' => 'Gestión de Flota',
-                'emedina@azurian.com'            => 'Edgar Medina',
-                'faravena@azurian.com'           => 'Francisco Aravena',
-                'azuriantrack@azurian.com'       => 'Azurian Track',
+                'ofuenzalida@azurian.com'  => 'Octavio Fuenzalida',
+                'vramirez@azurian.com'     => 'Victor Ramirez',
+                'soporte.bsa@azurian.com'  => 'Soporte BSA',
+                'emedina@azurian.com'      => 'Edgar Medina',
+                'faravena@azurian.com'     => 'Francisco Aravena',
+                'azuriantrack@azurian.com' => 'Azurian Track',
             ];
 
             $title   = "BSA | Alerta proceso ".$process;
