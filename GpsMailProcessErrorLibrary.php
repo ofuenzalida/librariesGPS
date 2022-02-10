@@ -26,7 +26,8 @@
         public function sendErrorMail($process, $error)
         {
             $this->function = __FUNCTION__;
-            $to             = [
+
+            $to = [
                 'ofuenzalida@azurian.com'  => 'Octavio Fuenzalida',
                 'vramirez@azurian.com'     => 'Victor Ramirez',
                 'soporte.bsa@azurian.com'  => 'Soporte BSA',

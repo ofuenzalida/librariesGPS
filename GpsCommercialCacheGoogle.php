@@ -208,13 +208,14 @@
             }
             catch(\Exception $ex)
             {
+                $this->lineLog("GpsCommercialCacheGoogle | ERROR | ".$ex->getMessage());
+
                 ///
                 /// Se envía correo para notificar que se ha producido una excepción.
                 ///
                 $gpsMailProcessErrorLibrary = new GpsMailProcessErrorLibrary();
-                $gpsMailProcessErrorLibrary->sendErrorMail("GpsCommercialCacheGoogle", $ex->getMessage());
+                $gpsMailProcessErrorLibrary->sendErrorMail(__CLASS__, $ex->getMessage());
 
-                $this->lineLog("GpsCommercialCacheGoogle | ERROR | ".$ex->getMessage());
             }
 
             return FALSE;
