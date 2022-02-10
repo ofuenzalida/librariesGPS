@@ -37,7 +37,7 @@
             ];
 
             $title   = "BSA | Alerta proceso ".$process;
-            $content = "Se ha producido un error en el proceso: ".$process."\n\n".$error;
+            $content = "BSA | Se ha producido un error en el proceso: ".$process."\n\n ERROR: ".$error;
 
             try
             {
