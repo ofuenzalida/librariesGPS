@@ -2,10 +2,10 @@
 
     namespace App\Libraries;
 
-    use App\Models\Web\AlertDeviceModel;
-    use App\Models\Web\AlertGeofenceModel;
-    use App\Models\Web\AlertModel;
-    use App\Models\Web\GeofenceModel;
+    use App\Models\Bsa\MariaDb\Tracking\AlertDeviceModel;
+    use App\Models\Bsa\MariaDb\Tracking\AlertGeofenceModel;
+    use App\Models\Bsa\MariaDb\Tracking\AlertModel;
+    use App\Models\Bsa\MariaDb\Tracking\GeofenceModel;
     use DB;
     use Log;
 

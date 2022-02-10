@@ -9,7 +9,7 @@
     use App\Models\Bsa\Pgsql\GpsBsa\TicketsMovementModel;
     use App\Models\Bsa\Pgsql\GpsBsa\TicketsStatusModel;
     use App\Models\Bsa\Pgsql\GpsBsa\VehicleModel;
-    use App\Models\Web\GeofenceModel;
+    use App\Models\Bsa\MariaDb\Tracking\GeofenceModel;
     use Log;
 
     class GpsRabbitStateLibrary extends LibraryController
